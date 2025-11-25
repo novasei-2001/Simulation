@@ -1,0 +1,16 @@
+<?xml version="1.0"?> 
+<VTKFile type="Collection" version="0.1" byte_order="LittleEndian"> 
+<Collection> 
+<DataSet timestep="0" group="" part="0" name="" file="tracer-00000.vtu"/> 
+<DataSet timestep="500" group="" part="0" name="" file="tracer-00001.vtu"/> 
+<DataSet timestep="1000" group="" part="0" name="" file="tracer-00002.vtu"/> 
+<DataSet timestep="1500" group="" part="0" name="" file="tracer-00003.vtu"/> 
+<DataSet timestep="2000" group="" part="0" name="" file="tracer-00004.vtu"/> 
+<DataSet timestep="2500" group="" part="0" name="" file="tracer-00005.vtu"/> 
+<DataSet timestep="3000" group="" part="0" name="" file="tracer-00006.vtu"/> 
+<DataSet timestep="3500" group="" part="0" name="" file="tracer-00007.vtu"/> 
+<DataSet timestep="4000" group="" part="0" name="" file="tracer-00008.vtu"/> 
+<DataSet timestep="4500" group="" part="0" name="" file="tracer-00009.vtu"/> 
+<DataSet timestep="5000" group="" part="0" name="" file="tracer-00010.vtu"/> 
+</Collection> 
+</VTKFile> 
