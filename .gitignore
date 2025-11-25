@@ -53,6 +53,7 @@ Makefile
 *.tmp
 .~*
 .~lock.*
+*.odt
 
 ###############################
 # 8. Ignore OS junk (Windows / macOS)
