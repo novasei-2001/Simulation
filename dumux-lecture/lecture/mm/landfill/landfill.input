@@ -1,0 +1,38 @@
+[TimeLoop]
+DtInitial = 1e2 # [s]
+MaxTimeStepSize = 5e4
+TEnd = 1e9 #[s]
+
+[Grid]
+HorizontalColumn = 0.0 25.0 # left and right x-coordinate of the horizontal column
+VerticalColumn = 1.0 26.0 # bottom and top y-coordinate of the vertical column
+IntersectionX = 0.0 # intersection x-coordinate, defaults to the left end of the horizontal column
+Cells = 25 25 # cells in the horizontal and the vertical column
+
+[Problem]
+Name = test_I129
+
+EnableGravity = true
+HasAnnualRainCycle = false
+InjectionMass = -2.54e-5 #0.8m/y in kg/m^2s
+InitialTracerValue = 1e0 #[Bq/g]
+
+AlphaL = 1.0 # longitudinal dispersivity
+AlphaT = 0.0 # transversal dispersivity
+BinaryDiffusionCoefficient = 0.0 #1e-9
+
+UseKdModel = true
+SolidBulkDensity = 1500
+
+I129_Kd = 1e-3 #m^3/kg
+Y90_Kd = 1e-2
+Zr90 = 1e-2
+
+[Newton]
+EnableChop = true # chop for better convergence
+EnablePartialReassembly = false
+MaxRelativeShift = 1e-7
+TargetSteps  = 10
+
+[Vtk]
+AddVelocity = true

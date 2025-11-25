@@ -1,0 +1,113 @@
+# SPDX-FileCopyrightText: Copyright © DuMux-Lecture contributors, see AUTHORS.md in root folder
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+stages:
+  - variables-parser
+  - check-status
+  - trigger pipelines
+
+variables:
+  IMAGE_REGISTRY_URL: $CI_REGISTRY/dumux-repositories/dumux-docker-ci
+  DUMUX_CI_DUNE_LATEST_RELEASE: "2.10"
+
+variables-parse-job:
+  image: $IMAGE_REGISTRY_URL/alpine
+  stage: variables-parser
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "pipeline"
+    when: always
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    when: always
+  script:
+    - |
+      DUMUX_DOCKER_CI_BRANCH=${DUMUX_DOCKER_BRANCH:-master}
+      UBUNTU_VERSION=${DUMUX_UBUNTU_VERSION:-22.04}
+      IMAGE_NAME="${DUMUX_DOCKER_CI_BRANCH}_full"
+      IMAGE="$IMAGE_REGISTRY_URL/${IMAGE_NAME}:dune-$DUMUX_CI_DUNE_LATEST_RELEASE-gcc-ubuntu-$UBUNTU_VERSION"
+      echo "IMAGE_STORED=$IMAGE" | tee -a dynamic-variables.env
+      echo "UBUNTU_VERSION=$UBUNTU_VERSION" | tee -a dynamic-variables.env
+      echo "DUMUX_DOCKER_CI_BRANCH=$DUMUX_DOCKER_CI_BRANCH" | tee -a dynamic-variables.env
+  artifacts:
+    reports:
+      dotenv: dynamic-variables.env
+
+# for commits happening on master, we check if there was a successful
+# pipeline on a related merge request already. If yes, we simply return
+# to propagate that pipeline status on master. Otherwise, we trigger a new run.
+check-pipeline-status:
+  image: $IMAGE_REGISTRY_URL/alpine
+  stage: check-status
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "pipeline"
+      when: never
+    - if: '$CI_COMMIT_BRANCH =~ /^(master|releases\/)/'
+      when: always
+  script:
+    - |
+      echo "Cloning dumux for access to ci scripts"
+      git clone --depth=1 https://git.iws.uni-stuttgart.de/dumux-repositories/dumux.git DUMUX
+    - |
+      getLastSuccessful() {
+          python3 DUMUX/.gitlab-ci/getpipelineinfo.py \
+                      --project-api-url=https://git.iws.uni-stuttgart.de/api/v4/projects/33/ \
+                      --access-token $CI_JOB_API_READ_TOKEN \
+                      --look-for latest-merge \
+                      --print-format commit-sha
+      }
+
+      if ! python3 DUMUX/.gitlab-ci/getpipelineinfo.py \
+                          --project-api-url=https://git.iws.uni-stuttgart.de/api/v4/projects/33/ \
+                          --access-token $CI_JOB_API_READ_TOKEN \
+                          --look-for HEAD \
+                          --print-format pipeline-id; then
+          echo "No successful pipeline found."
+
+          REFERENCE_SHA=""
+          if getLastSuccessful; then
+              REFERENCE_SHA=$(getLastSuccessful);
+              echo "Triggering new pipeline against reference commit $REFERENCE_SHA."
+          else
+              echo "Latest successful pipeline not found. Trigger complete pipeline."
+          fi
+
+          curl --request POST --form "token=$CI_JOB_TOKEN" \
+                              --form ref=$CI_COMMIT_BRANCH \
+                              --form "variables[CI_REFERENCE_SHA]=$REFERENCE_SHA" \
+                              "https://git.iws.uni-stuttgart.de/api/v4/projects/33/trigger/pipeline"
+      else
+          echo "Found successful pipeline for the current state of the branch. Not testing again."
+      fi
+
+# rules for the default triggers:
+# - pipelines are triggered for merge requests and external triggers (e.g. nightly build in dumux)
+# - Within merge requests, we require to start the pipeline manually by clicking play for the trigger
+# - if the pipeline was triggered externally (from dumux), we may receive merge-request-related variables
+.default-trigger:
+  stage: trigger pipelines
+  trigger:
+    include:
+      - local: .gitlab-ci/default.yml
+    strategy: depend
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "pipeline"
+    when: always
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    when: manual
+  variables:
+    MR_TARGET_BRANCH_NAME: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    DUMUX_MR_SOURCE_BRANCH: $DUMUX_MERGE_REQUEST_SOURCE_BRANCH
+    DUMUX_MR_SOURCE_PROJECT_URL: $DUMUX_MERGE_REQUEST_SOURCE_PROJECT_URL
+    DUMUX_MR_TARGET_BRANCH: $DUMUX_MERGE_REQUEST_TARGET_BRANCH
+    DUMUX_TRIGGER_COMMIT_SHA: $DUMUX_COMMIT_SHA
+    DUMUX_TRIGGER_REF_SHA: $DUMUX_REFERENCE_SHA
+    LECTURE_CI_REFERENCE_SHA: $CI_REFERENCE_SHA
+
+full-dune-latest-release-gcc:
+  extends: .default-trigger
+  needs:
+    - job: variables-parse-job
+      artifacts: true
+  variables:
+    IMAGE: $IMAGE_STORED

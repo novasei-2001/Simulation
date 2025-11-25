@@ -1,0 +1,40 @@
+[TimeLoop]
+DtInitial = 1800 # [s]
+TEnd = 31467600 # [s] a year
+MaxTimeStepSize = 86400 # [s]
+EpisodeLength = 86400
+
+[Grid]
+UpperRight = 60 40
+Cells = 120 80
+
+[Problem]
+Name = sagd # name passed to the output routines
+
+[Implicit]
+MaxTimeStepDivisions = 100
+
+[Newton]
+MaxRelativeShift = 1e-5
+MaxSteps = 5
+
+[Component]
+SolidDensity = 2650
+SolidThermalConductivity = 2.8
+SolidHeatCapacity = 850
+
+[SpatialParams.Fine]
+Swr = 0.1
+Snr = 0.09
+Sgr = 0.01
+ParkerVanGenuchtenN = 4.0
+ParkerVanGenuchtenAlpha = 0.0005
+ParkerVanGenuchtenRegardSnrForKrn = false
+
+[SpatialParams.Coarse]
+setSwr = 0.1
+setSnr = 0.09
+setSgr = 0.01
+ParkerVanGenuchtenN =4.0
+ParkerVanGenuchtenAlpha = 0.0015
+ParkerVanGenuchtenRegardSnrForKrn = false

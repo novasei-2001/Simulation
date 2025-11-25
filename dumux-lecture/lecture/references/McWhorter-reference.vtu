@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <UnstructuredGrid>
+    <Piece NumberOfCells="20" NumberOfPoints="42">
+      <CellData Scalars="nonwetting pressure">
+        <DataArray type="Float32" Name="nonwetting pressure" NumberOfComponents="1" format="ascii">
+          100429 100701 100869 100991 101087 101166 101232 101288 101335 101376 101412 101442
+          101467 101489 101506 101520 101531 101539 101543 101545
+        </DataArray>
+        <DataArray type="Float32" Name="wetting saturation" NumberOfComponents="1" format="ascii">
+          0.683581 0.627739 0.596618 0.573759 0.554857 0.538144 0.522701 0.507963 0.493538 0.479115 0.464416 0.44916
+          0.433033 0.41564 0.396437 0.374588 0.348671 0.315986 0.272229 0.22293
+        </DataArray>
+        <DataArray type="Float32" Name="saturation (exact solution)" NumberOfComponents="1" format="ascii">
+          0.653 0.608 0.5816 0.5612 0.5438 0.5276 0.5132 0.4982 0.4844 0.4694 0.455 0.4388
+          0.422 0.404 0.383 0.3584 0.3266 0.2768 0.2 0.2
+        </DataArray>
+        <DataArray type="Float32" Name="error_" NumberOfComponents="1" format="ascii">
+          -0.0305815 -0.0197393 -0.015018 -0.0125586 -0.0110568 -0.0105442 -0.00950063 -0.00976316 -0.00913837 -0.00971518 -0.00941563 -0.01036
+          -0.011033 -0.0116402 -0.0134367 -0.0161884 -0.0220707 -0.039186 -0.0722291 -0.0229297
+        </DataArray>
+      </CellData>
+      <Points>
+        <DataArray type="Float32" Name="Coordinates" NumberOfComponents="3" format="ascii">
+          0 0 0 0.1 0 0 0 1 0 0.1 1 0
+          0.2 0 0 0.2 1 0 0.3 0 0 0.3 1 0
+          0.4 0 0 0.4 1 0 0.5 0 0 0.5 1 0
+          0.6 0 0 0.6 1 0 0.7 0 0 0.7 1 0
+          0.8 0 0 0.8 1 0 0.9 0 0 0.9 1 0
+          1 0 0 1 1 0 1.1 0 0 1.1 1 0
+          1.2 0 0 1.2 1 0 1.3 0 0 1.3 1 0
+          1.4 0 0 1.4 1 0 1.5 0 0 1.5 1 0
+          1.6 0 0 1.6 1 0 1.7 0 0 1.7 1 0
+          1.8 0 0 1.8 1 0 1.9 0 0 1.9 1 0
+          2 0 0 2 1 0
+        </DataArray>
+      </Points>
+      <Cells>
+        <DataArray type="Int32" Name="connectivity" NumberOfComponents="1" format="ascii">
+          0 1 3 2 1 4 5 3 4 6 7 5
+          6 8 9 7 8 10 11 9 10 12 13 11
+          12 14 15 13 14 16 17 15 16 18 19 17
+          18 20 21 19 20 22 23 21 22 24 25 23
+          24 26 27 25 26 28 29 27 28 30 31 29
+          30 32 33 31 32 34 35 33 34 36 37 35
+          36 38 39 37 38 40 41 39
+        </DataArray>
+        <DataArray type="Int32" Name="offsets" NumberOfComponents="1" format="ascii">
+          4 8 12 16 20 24 28 32 36 40 44 48
+          52 56 60 64 68 72 76 80
+        </DataArray>
+        <DataArray type="UInt8" Name="types" NumberOfComponents="1" format="ascii">
+          9 9 9 9 9 9 9 9 9 9 9 9
+          9 9 9 9 9 9 9 9
+        </DataArray>
+      </Cells>
+    </Piece>
+  </UnstructuredGrid>
+</VTKFile>

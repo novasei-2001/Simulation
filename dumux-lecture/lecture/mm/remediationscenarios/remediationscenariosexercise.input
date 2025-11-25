@@ -1,0 +1,88 @@
+[TimeLoop]
+DtInitial = 1 # [s]
+TEnd = 7200 # [s] : maybe shorter for some scenarios, can be adapted
+EpisodeLength = 120 # [s]
+
+# Recommended MaxTimeStepSize
+# for steam injection 5 [s]
+# for steam-air injection 60 [s]
+# for air injection 86400 [s]
+MaxTimeStepSize = 10 # [s]
+
+[Grid]
+UpperRight = 1.5 0.74
+Cells = 37 19
+
+[Problem]
+Name = remediation
+# scenario selection: choose one of the following,
+# all zero means you can use the "free" scenario parameters
+SteamScenario = 1 # should be default
+SteamAirScenario = 0
+AirScenario = 0
+
+# steam scenario, Do not change!
+WaterFluxS = -0.3435
+AirFluxS = -0.0000001
+ContaminantFluxS = -0.0000001
+HeatFluxS = -15150.0
+
+# steamAir scenario, Do not change!
+WaterFluxSA = -0.1435
+AirFluxSA = -0.2
+ContaminantFluxSA = -0.0000001
+HeatFluxSA = -6930.0
+
+# cool (~20°C) air scenario, Do not change!
+WaterFluxA = -0.0082
+AirFluxA = -0.3353
+ContaminantFluxA = -0.0000001
+HeatFluxA = -555.0
+
+# scenario, free to choose ...
+WaterFlux = -0.3325
+AirFlux = -0.02
+ContaminantFlux = -0.0000001
+HeatFlux = -5555.0
+
+[SpatialParams.Fine]
+Permeability = 6.28e-12
+Porosity = 0.42
+Swr = 0.12
+Snr = 0.07
+Sgr = 0.01
+ParkerVanGenuchtenAlpha = 0.0005
+ParkerVanGenuchtenN = 4.0
+ParkerVanGenuchtenRegardSnrForKrn = true
+ParkerVanGenuchtenBetaNw = 1.83
+ParkerVanGenuchtenBetaGn = 2.2
+ParkerVanGenuchtenBetaGw = 1.0
+
+[SpatialParams.Coarse]
+Permeability = 9.14e-10
+Porosity = 0.42
+Swr = 0.12
+Snr = 0.07
+Sgr = 0.01
+ParkerVanGenuchtenAlpha = 0.0015
+ParkerVanGenuchtenN = 4.0
+ParkerVanGenuchtenRegardSnrForKrn = true
+ParkerVanGenuchtenBetaNw = 1.83
+ParkerVanGenuchtenBetaGn = 2.2
+ParkerVanGenuchtenBetaGw = 1.0
+
+[Newton]
+MaxRelativeShift = 1e-4
+TargetSteps = 4
+MaxSteps = 6
+
+[Assembly]
+NumericDifferenceMethod = 1 # use central differences (backward -1, forward +1)
+
+[Component]
+SolidDensity = 2650
+SolidThermalConductivity = 2.8
+SolidHeatCapacity = 850
+
+[Vtk]
+AddVelocity = true

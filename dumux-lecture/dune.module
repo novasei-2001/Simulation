@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright © DuMux-Lecture contributors, see AUTHORS.md in root folder
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+Module: dumux-lecture
+Version: 3.10
+Maintainer: dumux@listserv.uni-stuttgart.de
+Depends: dumux (>= 3.10)
+Suggests: dune-uggrid (>=2.10)
+Whitespace-Hook: Yes

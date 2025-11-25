@@ -1,0 +1,55 @@
+[TimeLoop]
+DtInitial = 1 # [s]
+TEnd = 1800 # [s]
+MaxTimeStepSize = 1
+
+[Grid]
+File = ./grids/column.dgf
+
+[SpatialParams]
+Permeability = 1.4e-11
+PermeabilityExtDomain = 1.e-8
+ThreePNAPLAdsorptionRhoBulk = 1500.0
+ThreePNAPLAdsorptionKdNAPL = 0.0
+
+[SpatialParams.FineMaterial]
+Swr = 0.12
+Snr = 0.10
+Sgr = 0.01
+ParkerVanGenuchtenAlpha = 0.0005
+ParkerVanGenuchtenN = 4.0
+ParkerVanGenuchtenRegardSnrForKrn = true
+ParkerVanGenuchtenBetaNw = 1.83
+ParkerVanGenuchtenBetaGn = 2.2
+ParkerVanGenuchtenBetaGw = 1.0
+VanGenuchtenConstantRegularization = true
+
+[SpatialParams.CoarseMaterial]
+Swr = 0.12
+Snr = 0.10
+Sgr = 0.01
+ParkerVanGenuchtenAlpha = 0.5
+ParkerVanGenuchtenN = 4.0
+ParkerVanGenuchtenRegardSnrForKrn = false
+ParkerVanGenuchtenBetaNw = 1.83
+ParkerVanGenuchtenBetaGn = 2.2
+ParkerVanGenuchtenBetaGw = 1.0
+VanGenuchtenConstantRegularization = true
+
+[Problem]
+Name = columnxylol
+steamFlux = -0.39571     # [mol / (s m)]
+enthalpyFlux = -17452.97 # [J / (s m)]
+
+[1.Component]
+SolidDensity = 2650
+SolidThermalConductivity = 2.8
+SolidHeatCapacity = 850
+
+[2.Component]
+SolidDensity = 2650
+SolidThermalConductivity = 2.8
+SolidHeatCapacity = 84000
+
+[Newton]
+MaxRelativeShift = 1e-4

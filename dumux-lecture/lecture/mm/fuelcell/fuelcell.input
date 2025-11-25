@@ -1,0 +1,58 @@
+[TimeLoop]
+DtInitial = 1e-2 # small because of Acosta pc law
+MaxTimeStepSize = 20
+TEnd = 20 # equilibrium time
+
+[Grid]
+Cells = 35 140
+UpperRight = 5.0e-4 2.0e-3
+
+[Problem]
+Name = fuelcell
+NTemperature = 3 # [-] number of temperature table entries
+NPressure = 200 # [-] number of pressure table entries
+PressureLow = 1e5 # [Pa] lower pressure limit for tabularization
+PressureHigh = 3e7 # [Pa] upper pressure limit for tabularization
+TemperatureLow = 300.15 # 330.15 # [K] lower temperature limit for tabularization
+TemperatureHigh = 400.15 # 360.15 # [K] upper temperature limit for tabularization
+InitialTemperature = 343.15  # [K]
+ReactionLayerWidth = 5e-5 # [m]
+
+[Vtk]
+AddVelocity = true
+
+[ElectroChemistry]
+# Parameters from Acosta paper
+SpecificResistance = 0.25  # [Ohm*cm^2]
+ReversibleVoltage = 1.191 # [V]
+CellVoltage = 0.5 # [V]
+ThermoneutralVoltage = 1.4836 # [V]
+# Parameters to calculate exchange current density for reference conditions
+RefCurrentDensity = 1.87e-8 # [A/cm^2]
+RefO2PartialPressure = 5.0e5 # [Pa]
+RefTemperature = 353.15 # [K]
+ActivationBarrier = 73.0e3 # [J/mol]
+TransferCoefficient = 0.5 # [-] (alpha)
+NumElectrons = 2 # [-] number of electrons transferred in reaction
+TransportNumberH20 = 0.2327 # [-] tH2O electro-osmotic drag oefficient
+pO2Inlet = 35730.75 # [Pa] partial pressure of oxygen at gas channel inlet
+SurfaceIncreasingFactor = 60 # fv
+MaxIterations = 300
+
+[Newton]
+MaxRelativeShift = 1e-5
+
+[OperationalConditions]
+GasPressureInlet1 = 2.013e5 # [Pa] pressure at the upper inlet
+GasPressureInlet2 = 2.013e5 # [Pa] pressure at the lower inlet # 2.013e5
+# for interdigitated conditions, GasPressureInlet1 may be set, e.g. to 2.015e5
+LiquidWaterSaturationInlet = 0.055
+#LiquidWaterSaturationInlet = 0.41 # drainage
+
+[Output]
+FreqOutput = 1 # frequency of VTK output
+
+[Component]
+SolidDensity = 1430 # [kg/m^3]
+SolidThermalConductivity = 15.6 # [W/(m*K)]
+SolidHeatCapacity = 710 # [J/(kg*K)]

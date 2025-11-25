@@ -1,0 +1,28 @@
+[TimeLoop]
+DtInitial = 10 # [s]
+TEnd = 1.e9 # [s]
+EpisodeLength = 1.e7
+
+[Grid]
+LowerLeft = 0 0
+UpperRight = 5 5
+Cells = 30 30
+
+[SpatialParams]
+Tortuosity = 0.706
+Permeability = 3e-13
+DepthBOR = 1400 # [m] depth below ground surface
+
+[Problem]
+Name = convmix # name passed to the output routines
+EnableGravity = 1 # enable gravity
+
+
+[Brine]
+Salinity = 0.05 # brine salinity
+
+[Vtk]
+AddVelocity = 1 # enable velocity output
+
+[BinaryCoefficients]
+LiquidDiffCoeff = 2.e-9

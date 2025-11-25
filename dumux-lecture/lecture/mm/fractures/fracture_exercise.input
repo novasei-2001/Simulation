@@ -1,0 +1,52 @@
+[TimeLoop]
+TEnd = 100000 # [s]
+DtInitial = 1 # [s]
+MaxTimeStepSize = 250 # [s]
+
+[Problem]
+EnableGravity = true
+
+[Grid]
+File = ./grids/complex.msh
+
+[Problem]
+InitialShaleMethaneSaturation = 0.25
+InjectionRate = -0.04     # [kg/s/m²]
+InjectionDuration = 14400  # [s] The length of the injection period
+InjectionPosition = 15    # [m] The x-position of the start of the well
+InjectionLength = 10      # [m] The x-extent of the injection well
+
+[Matrix]
+Problem.Name = matrix
+[Fracture]
+Problem.Name = fractures
+
+[SpatialParams]
+Temperature = 283.15 #[K]
+Aperture = 1e-1
+Permeability = 1e-14
+Porosity = 0.1
+VanGenuchtenAlpha = 1e-3
+VanGenuchtenN = 2
+Snr = 0.0
+Swr = 0.0
+
+[SpatialParams.Overburden]
+Permeability = 5e-10
+Porosity = 0.3
+VanGenuchtenAlpha = 5e-3
+VanGenuchtenN = 2
+Snr = 0.0
+Swr = 0.0
+
+[SpatialParams.Fracture]
+Permeability = 1e-7
+Porosity = 0.85
+VanGenuchtenAlpha = 1e-2
+VanGenuchtenN = 2
+Snr = 0.0
+Swr = 0.0
+
+[Newton]
+MaxRelativeShift = 1e-6
+MaxSteps = 8

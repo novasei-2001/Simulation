@@ -1,0 +1,348 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (ImageMagick)
+%%Title: (eps/rescale.eps)
+%%CreationDate: (2011-11-15T11:02:23+01:00)
+%%BoundingBox: 0 0 25 25
+%%HiResBoundingBox: 0 0 25.4152 25
+%%DocumentData: Clean7Bit
+%%LanguageLevel: 1
+%%Pages: 1
+%%EndComments
+
+%%BeginDefaults
+%%EndDefaults
+
+%%BeginProlog
+%
+% Display a color image.  The image is displayed in color on
+% Postscript viewers or printers that support color, otherwise
+% it is displayed as grayscale.
+%
+/DirectClassPacket
+{
+  %
+  % Get a DirectClass packet.
+  %
+  % Parameters:
+  %   red.
+  %   green.
+  %   blue.
+  %   length: number of pixels minus one of this color (optional).
+  %
+  currentfile color_packet readhexstring pop pop
+  compression 0 eq
+  {
+    /number_pixels 3 def
+  }
+  {
+    currentfile byte readhexstring pop 0 get
+    /number_pixels exch 1 add 3 mul def
+  } ifelse
+  0 3 number_pixels 1 sub
+  {
+    pixels exch color_packet putinterval
+  } for
+  pixels 0 number_pixels getinterval
+} bind def
+
+/DirectClassImage
+{
+  %
+  % Display a DirectClass image.
+  %
+  systemdict /colorimage known
+  {
+    columns rows 8
+    [
+      columns 0 0
+      rows neg 0 rows
+    ]
+    { DirectClassPacket } false 3 colorimage
+  }
+  {
+    %
+    % No colorimage operator;  convert to grayscale.
+    %
+    columns rows 8
+    [
+      columns 0 0
+      rows neg 0 rows
+    ]
+    { GrayDirectClassPacket } image
+  } ifelse
+} bind def
+
+/GrayDirectClassPacket
+{
+  %
+  % Get a DirectClass packet;  convert to grayscale.
+  %
+  % Parameters:
+  %   red
+  %   green
+  %   blue
+  %   length: number of pixels minus one of this color (optional).
+  %
+  currentfile color_packet readhexstring pop pop
+  color_packet 0 get 0.299 mul
+  color_packet 1 get 0.587 mul add
+  color_packet 2 get 0.114 mul add
+  cvi
+  /gray_packet exch def
+  compression 0 eq
+  {
+    /number_pixels 1 def
+  }
+  {
+    currentfile byte readhexstring pop 0 get
+    /number_pixels exch 1 add def
+  } ifelse
+  0 1 number_pixels 1 sub
+  {
+    pixels exch gray_packet put
+  } for
+  pixels 0 number_pixels getinterval
+} bind def
+
+/GrayPseudoClassPacket
+{
+  %
+  % Get a PseudoClass packet;  convert to grayscale.
+  %
+  % Parameters:
+  %   index: index into the colormap.
+  %   length: number of pixels minus one of this color (optional).
+  %
+  currentfile byte readhexstring pop 0 get
+  /offset exch 3 mul def
+  /color_packet colormap offset 3 getinterval def
+  color_packet 0 get 0.299 mul
+  color_packet 1 get 0.587 mul add
+  color_packet 2 get 0.114 mul add
+  cvi
+  /gray_packet exch def
+  compression 0 eq
+  {
+    /number_pixels 1 def
+  }
+  {
+    currentfile byte readhexstring pop 0 get
+    /number_pixels exch 1 add def
+  } ifelse
+  0 1 number_pixels 1 sub
+  {
+    pixels exch gray_packet put
+  } for
+  pixels 0 number_pixels getinterval
+} bind def
+
+/PseudoClassPacket
+{
+  %
+  % Get a PseudoClass packet.
+  %
+  % Parameters:
+  %   index: index into the colormap.
+  %   length: number of pixels minus one of this color (optional).
+  %
+  currentfile byte readhexstring pop 0 get
+  /offset exch 3 mul def
+  /color_packet colormap offset 3 getinterval def
+  compression 0 eq
+  {
+    /number_pixels 3 def
+  }
+  {
+    currentfile byte readhexstring pop 0 get
+    /number_pixels exch 1 add 3 mul def
+  } ifelse
+  0 3 number_pixels 1 sub
+  {
+    pixels exch color_packet putinterval
+  } for
+  pixels 0 number_pixels getinterval
+} bind def
+
+/PseudoClassImage
+{
+  %
+  % Display a PseudoClass image.
+  %
+  % Parameters:
+  %   class: 0-PseudoClass or 1-Grayscale.
+  %
+  currentfile buffer readline pop
+  token pop /class exch def pop
+  class 0 gt
+  {
+    currentfile buffer readline pop
+    token pop /depth exch def pop
+    /grays columns 8 add depth sub depth mul 8 idiv string def
+    columns rows depth
+    [
+      columns 0 0
+      rows neg 0 rows
+    ]
+    { currentfile grays readhexstring pop } image
+  }
+  {
+    %
+    % Parameters:
+    %   colors: number of colors in the colormap.
+    %   colormap: red, green, blue color packets.
+    %
+    currentfile buffer readline pop
+    token pop /colors exch def pop
+    /colors colors 3 mul def
+    /colormap colors string def
+    currentfile colormap readhexstring pop pop
+    systemdict /colorimage known
+    {
+      columns rows 8
+      [
+        columns 0 0
+        rows neg 0 rows
+      ]
+      { PseudoClassPacket } false 3 colorimage
+    }
+    {
+      %
+      % No colorimage operator;  convert to grayscale.
+      %
+      columns rows 8
+      [
+        columns 0 0
+        rows neg 0 rows
+      ]
+      { GrayPseudoClassPacket } image
+    } ifelse
+  } ifelse
+} bind def
+
+/DisplayImage
+{
+  %
+  % Display a DirectClass or PseudoClass image.
+  %
+  % Parameters:
+  %   x & y translation.
+  %   x & y scale.
+  %   label pointsize.
+  %   image label.
+  %   image columns & rows.
+  %   class: 0-DirectClass or 1-PseudoClass.
+  %   compression: 0-none or 1-RunlengthEncoded.
+  %   hex color packets.
+  %
+  gsave
+  /buffer 512 string def
+  /byte 1 string def
+  /color_packet 3 string def
+  /pixels 768 string def
+
+  currentfile buffer readline pop
+  token pop /x exch def
+  token pop /y exch def pop
+  x y translate
+  currentfile buffer readline pop
+  token pop /x exch def
+  token pop /y exch def pop
+  currentfile buffer readline pop
+  token pop /pointsize exch def pop
+  /Times-Roman findfont pointsize scalefont setfont
+  x y scale
+  currentfile buffer readline pop
+  token pop /columns exch def
+  token pop /rows exch def pop
+  currentfile buffer readline pop
+  token pop /class exch def pop
+  currentfile buffer readline pop
+  token pop /compression exch def pop
+  class 0 gt { PseudoClassImage } { DirectClassImage } ifelse
+} bind def
+%%EndProlog
+%%Page:  1 1
+%%PageBoundingBox: 0 0 25 25
+userdict begin
+DisplayImage
+0 0
+25.4152 25.115
+12
+30 30
+0
+0
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD0CCC9B9B6AFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFB7B5ACD1CDCCD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFCAC6C27E8A68A1A590D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF999F87838D6DCCC8C4D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFC3BFB980916884C1619B9E89CAC6C2
+CAC7C3CBC8C4CCC8C4CDC9C5CCC9C5CDC9C7CECAC6CECAC7CFCCC8979D858BC76983916BC4C2BB
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB9B8AE809666
+89D46390D36C8AA7708EA67591A67893A67C95A77E96A68096A68095A58093A57E91A47B8EA177
+8AA17298D87791D66D829569BAB9AFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFADAF9F7E9B6286D65E8FD96A98DC75A1DF81A9E28CB2E598BAE7A2C1EAACC7ECB3C9ECB6
+C7ECB3C1EAACBAE7A2B2E598A9E28CA1DF8198DC758FD86A809B65ADB0A0D5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF8E937B7FB55C88D76091DA6C9ADD78A3E084ACE390B6E69D
+BFE9A9C8ECB5D1EFC1D9F2CBD1EFC1C8ECB5BFE9A9B6E69DACE390A3E0849ADD7891DA6C84B763
+8E937CD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFA0A58F82A66490DA6A
+97D87593BE7598BE7E9FBF86A3C08BA8C292ABC297ADC29AAAC197A6BF91A2BD8B9CBA8396B77C
+9FDA8099DD7686A769A1A591D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFAEB0A1839C698ECA6C929581B7B5ACB7B4ADB8B5ADB9B6AEB9B6AEBAB7AFBAB7B0
+BBB8B0BCB9B1BBB8B2989A8594CB74869D6CAFB1A2D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFBBBAB07D8B66A1A591D5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFA6A9977D8965BCBBB1D5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFC6C3BE
+B1B0A5D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB8B6ADC8C5C0
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFCDC9C6C5C2BD
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFC5C2BDCDC9C6D5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFB5B2AC959388D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF959388B5B2AC
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB5B2AC959388D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+CFCBC8B2AFA7D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB6B3ADD0CCC9D5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CF959388B5B2ACD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB5B2AC959388D5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFC8C5C187867AD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF87867A
+C7C4C0D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF959388B5B2ACD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFB2AFA88D8B7FC5C2BDC5C2BDC5C2BDC5C2BDC5C2BDB9B6B0818073C5C2BDC5C2BDC5C2BD
+C5C2BDC5C2BDC5C2BD828072B9B6B0C5C2BDC5C2BDC5C2BDC5C2BDC5C2BD8D8B7FB3B0AAD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFA5A39B6D6C5D858477858477858477858477858477807E72
+686757858477858477858477858477858477858477686757807E72858477858477858477858477
+8584776D6C5DAAA89FD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFB5B2AC959388D5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFC8C5C187867AD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF87867AC7C4C0
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF959388B5B2ACD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+B5B2AC959388D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFC9C5C2908E83D5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CF8A897DC8C5C1D5D1CFD5D1CFD5D1CFD5D1CFD5D1CF959388B5B2ACD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFB5B2AC959388D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+959388B5B2ACD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFBDBAB4A5A29AD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFA5A29ABDBAB4D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CFD5D1CF
+D5D1CFD5D1CFD5D1CF
+
+end
+%%PageTrailer
+%%Trailer
+%%EOF

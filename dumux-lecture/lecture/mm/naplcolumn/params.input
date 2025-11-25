@@ -1,0 +1,23 @@
+[TimeLoop]
+DtInitial = 250 # [s]
+TEnd = 50000 # [s]
+
+[Grid]
+UpperRight = 0.477
+Cells = 50
+
+[SpatialParams]
+Swr = 0.18
+VanGenuchtenAlpha = 0.00045
+VanGenuchtenN = 7.3
+Permeability = 3.04e-11
+Porosity = 0.44
+
+[Problem]
+Name = 2p
+EnableGravity = true
+WaterInjRate = -0.2653
+NAPLInjRate = -0.0279
+
+[Newton]
+EnablePartialReassembly = true
